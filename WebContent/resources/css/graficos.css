@@ -1,0 +1,83 @@
+/* Resumo e graficos do PFC */
+.pfc-inicio, .pfc-graficos {
+    margin: 12px auto;
+    padding: 0 12px;
+    text-align: left;
+    color: #333;
+    font-size: 14px;
+    line-height: 20px;
+}
+.pfc-inicio { max-width: 880px; }
+.pfc-extratos { display: flex; flex-wrap: wrap; max-width: 896px; margin: 0 auto 8px; }
+.pfc-extratos fieldset { flex: 1 1 340px; margin: 0 8px 10px; min-width: 0; }
+.pfc-extratos legend { font-size: 17px; margin: 0 0 8px; line-height: 32px; }
+.pfc-extratos td { font-size: 13px; line-height: 21px; overflow-wrap: anywhere; }
+.pfc-extratos .ui-datatable table { width: 100%; }
+.pfc-graficos { max-width: 880px; margin-top: 5px; }
+.pfc-graficos form { margin-bottom: 0; text-align: center; }
+.pfc-inicio a { float: right; line-height: 30px; }
+.pfc-inicio h2, .pfc-mes h2 { font-size: 20px; line-height: 30px; margin: 0; }
+.pfc-inicio h2 { margin-bottom: 6px; font-size: 17px; }
+.pfc-resumo {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    background: #f7f7f7;
+    border: 1px solid #d5d5d5;
+    border-radius: 4px;
+    padding: 10px 0;
+}
+.pfc-resumo > div { flex: 1 0 150px; padding: 0 6px; font-size: 13px; color: #555; }
+.pfc-resumo > div + div { border-left: 1px solid #ddd; }
+.pfc-resumo strong { display: block; font-size: 18px; line-height: 25px; color: #333; }
+.pfc-resumo .pfc-receita, .pfc-receita { color: #15734e; }
+.pfc-resumo .pfc-despesa, .pfc-despesa { color: #b32323; }
+.pfc-filtro, .pfc-mes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.pfc-filtro { padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+.pfc-filtro input[type="text"] { width: 74px; text-align: center; }
+.pfc-filtro input[type="checkbox"], .pfc-filtro a { margin-left: 10px; }
+.pfc-filtro label, .pfc-filtro input { margin-bottom: 0; }
+.pfc-mes { padding-top: 6px; }
+.pfc-mes h2 { min-width: 204px; text-align: center; }
+.pfc-mes h2:first-letter, .pfc-historico th:first-letter { text-transform: uppercase; }
+.pfc-mes input.btn { font-size: 20px; line-height: 18px; padding: 1px 10px 4px; }
+.pfc-graficos .pfc-corte { text-align: center; color: #555; font-size: 13px; margin: 2px 0 8px; }
+.pfc-divisao { display: flex; flex-wrap: wrap; gap: 18px 36px; margin: 10px 0 14px; }
+.pfc-categorias { flex: 1 0 300px; min-width: 0; }
+.pfc-categorias h3, .pfc-historico caption {
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 26px;
+    margin: 0 0 6px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+.pfc-categorias > span, .pfc-parcela { color: #444; }
+.pfc-parcela { display: flex; gap: 8px; margin-top: 8px; align-items: baseline; }
+.pfc-nome { flex: 1; overflow-wrap: anywhere; }
+.pfc-fracao { min-width: 58px; font-size: 13px; text-align: right; color: #555; }
+.pfc-trilho { height: 9px; border-radius: 2px; background: #eee; overflow: hidden; }
+.pfc-trilho span { display: block; height: 100%; background: currentColor; }
+.pfc-historico { width: 100%; font-variant-numeric: tabular-nums; }
+.pfc-historico th, .pfc-historico td {
+    text-align: right;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 4px 9px;
+    white-space: nowrap;
+}
+.pfc-historico th:first-child { text-align: left; }
+.pfc-historico th[scope="row"] { font-weight: normal; }
+.pfc-historico tbody tr:last-child { background: #f6f6f6; font-weight: bold; }
+.pfc-historico td.pfc-receita, .pfc-historico td.pfc-despesa { width: 35%; }
+.pfc-historico .pfc-trilho { width: 48%; float: left; margin-top: 6px; }
+
+@media (max-height: 850px) {
+    .pfc-graficos .pfc-resumo { padding: 5px 0; }
+    .pfc-parcela { margin-top: 4px; }
+    .pfc-divisao { margin: 8px 0; }
+    .pfc-historico th, .pfc-historico td { padding: 2px 9px; }
+    .pfc-historico caption { margin-bottom: 0; }
+}
+@media (max-width: 1000px) {
+    .pfc-historico .pfc-trilho { width: 100%; float: none; height: 5px; }
+}

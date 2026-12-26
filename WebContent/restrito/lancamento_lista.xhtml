@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+	<h:form id="filtro">
+		<div class="pfc-filtros">
+			<label>De <h:inputText id="inicio" value="#{filtroBean.inicio}" converter="dataCalendario" maxlength="10" converterMessage="Data inicial inválida no filtro." /></label>
+			<label>Até <h:inputText id="fim" value="#{filtroBean.fim}" converter="dataCalendario" maxlength="10" converterMessage="Data final inválida no filtro." /></label>
+			<label>Categoria <h:selectOneMenu id="categoria" value="#{filtroBean.categoria}">
+				<f:selectItem itemLabel="Todas" itemValue="0" />
+				<f:selectItems value="#{categoriaBean.opcoes}" />
+			</h:selectOneMenu></label>
+			<label>Descrição <h:inputText id="texto" value="#{filtroBean.texto}" /></label>
+			<label>Mínimo <h:inputText id="minimo" value="#{filtroBean.minimo}" converter="valor" /></label>
+			<label>Máximo <h:inputText id="maximo" value="#{filtroBean.maximo}" converter="valor" /></label>
+			<h:commandButton value="Filtrar" styleClass="btn" action="#{lancamentoBean.filtrar}" />
+			<h:link outcome="/restrito/lancamento" value="Limpar" />
+		</div>
+		<small>#{filtroBean.ativo ? 'Filtro aplicado. O saldo inclui os movimentos ocultos.' : 'A partir de um mês atrás. Para ver tudo, clique em Filtrar com os campos vazios.'} Datas em dd/mm/aaaa.</small>
+	</h:form>
+	<h:form id="listagem" >
+		<h:inputHidden value="#{lancamentoBean.contaFormulario}" />
+		<p:dataTable id="table" styleClass="pfc-lista" value="#{lancamentoBean.lista}" var="lancamento"
+				rowIndexVar="index" rows="5" emptyMessage="Nenhum registro" paginator="true" paginatorTemplate=" {PreviousPageLink} {PageLinks} {NextPageLink}">
+			<p:column style="width:96px">
+				<f:facet name="header">Data</f:facet>
+				<h:outputText value="#{lancamento.data}">
+					<f:convertDateTime pattern="dd/MM/yyyy" />
+				</h:outputText>
+			</p:column>
+			<p:column headerText="Descrição" styleClass="pfc-nome">
+				<h:outputText value="#{lancamento.descricao}" />
+			</p:column>
+			<p:column headerText="Categoria">
+				<h:outputText value="#{empty lancamento.transferencia ? lancamento.categoria.descricao : 'Transferência'}" />
+			</p:column>
+			<p:column headerText="Situação">
+				<h:outputText value="#{lancamento.situacao}" />
+			</p:column>
+			<p:column styleClass="pfc-numero" headerText="Valor (R$)">
+				<h:outputText styleClass="#{lancamento.receita ? 'pfc-entrada' : 'pfc-saida'}" value="#{lancamento.valorAssinado}">
+					<f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+				</h:outputText>
+			</p:column>
+			<p:column styleClass="pfc-numero" headerText="Saldo (R$)">
+				<h:outputText styleClass="#{lancamentoBean.saldos[index] ge 0 ? 'pfc-entrada' : 'pfc-saida'}" value="#{lancamentoBean.saldos[index]}">
+					<f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+				</h:outputText>
+			</p:column>
+			<p:column style="width:66px" headerText="Ações">
+				<p:commandLink ajax="false" rendered="#{empty lancamento.transferencia}" action="#{lancamentoBean.editar}">
+					<h:graphicImage library="imagens" name="editar.png" alt="Editar" title="Editar lançamento"/>
+					<f:param name="codigoLinha" value="#{lancamento.lancamento}" />
+					<f:setPropertyActionListener target="#{lancamentoBean.editado}" value="#{lancamento}" />
+				</p:commandLink>
+				<p:commandLink action="#{lancamentoBean.excluir}" update=":listagem :edicao" process="@form" onclick="if (!confirm('#{empty lancamento.transferencia ? &quot;Confirma a exclusão deste lançamento?&quot; : &quot;Excluir a transferência nas duas contas?&quot;}')) return false;">
+					<h:graphicImage library="imagens" name="excluir.png" alt="Excluir" title="Excluir lançamento"/>
+					<f:param name="codigoLinha" value="#{lancamento.lancamento}" />
+					<f:setPropertyActionListener target="#{lancamentoBean.editado}" value="#{lancamento}" />
+				</p:commandLink>
+			</p:column>
+		</p:dataTable>
+	</h:form>
+</ui:composition>

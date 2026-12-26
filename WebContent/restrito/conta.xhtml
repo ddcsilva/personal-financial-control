@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	template="/templates/principal.xhtml">
+	<ui:define name="titulo">Contas - PFC</ui:define>
+	<ui:define name="corpo">
+		<section class="pfc-painel">
+			<h2>Contas</h2>
+			<h:form id="edicao">
+				<h:inputHidden value="#{contaBean.contaSelecionada.codigoConta}" />
+				<p:messages />
+				<div class="pfc-registro">
+					<div class="pfc-descricao">
+						<h:outputLabel for="descricao" value="Descrição da conta" />
+						<h:inputText id="descricao" value="#{contaBean.contaSelecionada.descricaoConta}"
+							maxlength="45" required="true" requiredMessage="Informe a descrição da conta." validatorMessage="Informe a descrição da conta.">
+							<f:validateRegex pattern=".*\S.*" />
+						</h:inputText>
+					</div>
+					<div>
+						<h:outputLabel for="saldoInicial" value="Saldo inicial (R$)" />
+						<h:inputText id="saldoInicial" value="#{contaBean.contaSelecionada.saldoInicialConta}" converter="valor" />
+					</div>
+					<p:commandButton value="Salvar" action="#{contaBean.salvar}" ajax="false" />
+				</div>
+			</h:form>
+			<h:form id="listagem">
+				<div class="pfc-consolidado">Saldo de hoje em todas as contas
+					<strong><h:outputText value="#{contaBean.consolidado}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText></strong>
+				</div>
+				<p:dataTable id="table" styleClass="pfc-lista" var="conta" value="#{contaBean.lista}" rendered="#{not empty contaBean.lista}"
+					paginator="true" rows="5" paginatorTemplate="{PreviousPageLink} {PageLinks} {NextPageLink}">
+					<p:column headerText="Descrição" styleClass="pfc-nome">
+						<h:outputText value="#{conta.descricaoConta}" />
+					</p:column>
+					<p:column headerText="Cadastro">
+						<h:outputText value="#{conta.dataCadastroConta}"><f:convertDateTime pattern="dd/MM/yyyy" /></h:outputText>
+					</p:column>
+					<p:column headerText="Saldo inicial (R$)" styleClass="pfc-numero">
+						<h:outputText value="#{conta.saldoInicialConta}" converter="valor" />
+					</p:column>
+					<p:column headerText="Saldo de hoje" styleClass="pfc-numero">
+						<h:outputText value="#{contaBean.saldos[conta.codigoConta]}">
+							<f:convertNumber type="currency" currencySymbol="R$" />
+						</h:outputText>
+					</p:column>
+					<p:column headerText="Favorita">
+						<h:commandLink action="#{contaBean.tornarFavorita}" title="#{conta.favoritaConta ? 'Conta favorita' : 'Usar esta conta ao entrar'}">
+							<f:param name="codigoLinha" value="#{conta.codigoConta}" />
+							<f:setPropertyActionListener target="#{contaBean.contaSelecionada}" value="#{conta}" />
+							<f:ajax execute="@this" render=":listagem :edicao" />
+							<h:graphicImage library="imagens" name="favorita_#{conta.favoritaConta}.png" alt="#{conta.favoritaConta ? 'Favorita' : 'Tornar favorita'}" />
+						</h:commandLink>
+					</p:column>
+					<p:column headerText="Ações">
+						<h:commandLink action="#{contaBean.editar}" title="Editar conta">
+							<f:param name="codigoLinha" value="#{conta.codigoConta}" />
+							<f:setPropertyActionListener target="#{contaBean.contaSelecionada}" value="#{conta}" />
+							<f:ajax execute="@this" render=":edicao" />
+							<h:graphicImage library="imagens" name="editar.png" alt="Editar" />
+						</h:commandLink>
+						<h:commandLink action="#{contaBean.excluir}" title="Excluir conta" onclick="if (!confirm('Excluir esta conta?')) return false;">
+							<f:param name="codigoLinha" value="#{conta.codigoConta}" />
+							<f:setPropertyActionListener target="#{contaBean.contaSelecionada}" value="#{conta}" />
+							<h:graphicImage library="imagens" name="excluir.png" alt="Excluir" />
+						</h:commandLink>
+					</p:column>
+				</p:dataTable>
+			</h:form>
+			<h:form id="impressao" styleClass="pfc-operacoes">
+				Exportar contas
+				<h:commandLink action="#{contaBean.imprimir(1)}" title="Imprimir PDF">
+					<h:graphicImage library="imagens" name="pdf.png" alt="" />PDF
+				</h:commandLink>
+				<h:commandLink action="#{contaBean.imprimir(2)}" title="Imprimir Excel">
+					<h:graphicImage library="imagens" name="excel.png" alt="" />Excel
+				</h:commandLink>
+			</h:form>
+		</section>
+	</ui:define>
+</ui:composition>

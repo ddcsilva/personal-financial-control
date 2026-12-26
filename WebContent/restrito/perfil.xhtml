@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/templates/principal.xhtml">
+	<ui:define name="titulo">Meu perfil - PFC</ui:define>
+	<ui:define name="corpo">
+		<div class="pfc-painel">
+			<h2>Meu perfil</h2>
+			<h:form id="perfil">
+			<h:messages styleClass="avisos" />
+			<h:panelGrid columns="2" styleClass="pfc-campos">
+				<h:outputText value="Login" /><strong>#{perfilBean.login}</strong>
+				<h:outputLabel for="nome" value="Nome" />
+				<h:inputText id="nome" value="#{perfilBean.nome}" required="true" label="Nome" maxlength="30">
+					<f:validateRegex pattern=".*\S.*" />
+				</h:inputText>
+				<h:outputLabel for="nascimento" value="Nascimento" />
+				<h:inputText id="nascimento" value="#{perfilBean.nascimento}" required="true" label="Nascimento" converter="dataCalendario" />
+				<h:outputLabel for="celular" value="Celular" />
+				<h:inputText id="celular" value="#{perfilBean.celular}" maxlength="25" />
+				<h:outputLabel for="email" value="E-mail" />
+				<h:inputText id="email" value="#{perfilBean.email}" maxlength="50" required="true" label="E-mail" validatorMessage="E-mail inválido.">
+					<f:validateRegex pattern="[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+" />
+				</h:inputText>
+				<h:outputLabel for="atual" value="Senha atual" />
+				<h:inputSecret id="atual" value="#{perfilBean.atual}" required="true" requiredMessage="Confirme sua senha atual." redisplay="false" />
+				<h:outputLabel for="senha" value="Nova senha" />
+				<h:inputSecret id="senha" value="#{perfilBean.senha}" maxlength="72" redisplay="false" />
+				<h:outputLabel for="confirmar" value="Confirmar nova senha" />
+				<h:inputSecret id="confirmar" value="#{perfilBean.confirmar}" maxlength="72" redisplay="false" />
+			</h:panelGrid>
+			<p>Para manter sua senha, deixe os dois últimos campos em branco.</p>
+			<h:commandButton styleClass="btn" value="Salvar perfil" action="#{perfilBean.salvar}" />
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/templates/principal.xhtml">
+	<ui:define name="titulo">Transferência entre contas - PFC</ui:define>
+	<ui:define name="corpo">
+		<div class="pfc-painel">
+			<h2>Transferência entre contas</h2>
+			<h:form id="transferir">
+			<h:messages styleClass="avisos" />
+			<h:inputHidden value="#{lancamentoBean.contaFormulario}" />
+		<h:inputHidden id="operacao" value="#{lancamentoBean.operacao}" />
+			<h:panelGroup rendered="#{contaBean.lista.size() lt 2}">
+				<p>Cadastre uma segunda conta para transferir valores.</p>
+				<h:link outcome="/restrito/conta" value="Cadastrar conta" />
+			</h:panelGroup>
+			<h:panelGroup rendered="#{contaBean.lista.size() ge 2}">
+				<h:panelGrid columns="2" styleClass="pfc-campos">
+					<h:outputText value="Origem" /><strong><h:outputText value="#{contextoBean.contaAtiva.descricaoConta}" /></strong>
+					<h:outputLabel for="destino" value="Destino" />
+					<h:selectOneMenu id="destino" value="#{lancamentoBean.destino}" required="true" requiredMessage="Escolha o destino.">
+						<f:selectItem itemLabel="Selecione" itemValue="" />
+						<f:selectItems value="#{contaBean.lista}" var="c" itemLabel="#{c.descricaoConta}" itemValue="#{c.codigoConta}" itemDisabled="#{c.codigoConta eq contextoBean.codigoContaAtiva}" />
+					</h:selectOneMenu>
+					<h:outputLabel for="data" value="Data" />
+					<p:calendar id="data" value="#{lancamentoBean.editado.data}" pattern="dd/MM/yyyy" converter="dataCalendario" required="true" label="Data" />
+					<h:outputLabel for="valor" value="Valor" />
+					<h:inputText id="valor" value="#{lancamentoBean.editado.valor}" converter="valor" required="true" label="Valor" />
+					<h:outputLabel for="nota" value="Descrição (opcional)" />
+					<h:inputText id="nota" value="#{lancamentoBean.editado.descricao}" maxlength="150"><f:validateLength maximum="150" /></h:inputText>
+				</h:panelGrid>
+				<p>A transferência altera os dois saldos e fica fora das receitas e despesas.</p>
+				<h:commandButton styleClass="btn" value="Transferir" action="#{lancamentoBean.transferir}" />
+			</h:panelGroup>
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>

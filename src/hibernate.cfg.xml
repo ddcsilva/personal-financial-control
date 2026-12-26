@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+	<session-factory>
+		<!-- Configuração da conexão com o banco MySQL e dialeto -->
+		<property name="dialect">org.hibernate.dialect.MySQLDialect</property>
+		<property name="connection.datasource">java:/comp/env/jdbc/PFCDB</property>
+        <property name="current_session_context_class">thread</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Mapeando classes -->
+		<mapping class="br.edu.etep.pfc.usuario.Usuario"/>
+		<mapping class="br.edu.etep.pfc.conta.Conta"/>
+		<mapping class="br.edu.etep.pfc.categoria.Categoria"/>
+		<mapping class="br.edu.etep.pfc.lancamento.Lancamento"/>
+		<mapping class="br.edu.etep.pfc.planejamento.Orcamento"/>
+	</session-factory>
+</hibernate-configuration>

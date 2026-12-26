@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	template="/templates/principal.xhtml">
+	<ui:define name="titulo">Categorias - PFC</ui:define>
+	<ui:define name="corpo">
+		<section class="pfc-painel">
+			<h2>Categorias</h2>
+			<div class="pfc-arvore">
+				<div>
+					<h:form id="novaCategoria">
+						<p:commandButton value="Novo" action="#{categoriaBean.novo()}" update=":edicao" />
+					</h:form>
+					<h:form id="arvore">
+						<p:tree var="item" selectionMode="single" value="#{categoriaBean.categoriasTree}">
+							<p:ajax event="select" listener="#{categoriaBean.selecionar}" update=":edicao" />
+							<p:treeNode><h:outputText value="#{item.descricao}" /></p:treeNode>
+						</p:tree>
+					</h:form>
+				</div>
+				<h:panelGroup id="edicao" layout="block">
+					<h:messages styleClass="avisos" />
+					<h:outputText rendered="#{not categoriaBean.mostraEdicao}" value="Selecione uma categoria ou crie uma nova." />
+					<h:form id="categoria" rendered="#{categoriaBean.mostraEdicao}">
+						<h:inputHidden value="#{categoriaBean.editada.codigo}" />
+						<h:outputLabel for="pai" value="Categoria superior" />
+						<h:selectOneMenu id="pai" value="#{categoriaBean.editada.pai}">
+							<f:selectItems value="#{categoriaBean.categoriasSelect}" />
+						</h:selectOneMenu>
+						<h:outputLabel for="nome" value="Descrição" />
+						<h:inputText id="nome" value="#{categoriaBean.editada.descricao}" required="true" maxlength="255"
+							validatorMessage="Informe a descrição da categoria." requiredMessage="Informe a descrição da categoria.">
+							<f:validateRegex pattern=".*\S.*" />
+						</h:inputText>
+						<div class="pfc-operacoes">
+							<p:commandButton action="#{categoriaBean.salvar}" update=":edicao :arvore" value="Salvar" />
+							<p:commandButton action="#{categoriaBean.excluir}" update=":edicao :arvore" value="Excluir"
+								style="#{empty categoriaBean.editada.codigo ? 'display:none' : ''}"
+								onclick="if (!confirm('Excluir a categoria selecionada?')) return false;" />
+						</div>
+					</h:form>
+				</h:panelGroup>
+			</div>
+		</section>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/templates/principal.xhtml">
+	<ui:define name="titulo">Gráficos - Personal Financial Control</ui:define>
+	<ui:define name="corpo">
+		<f:event type="preRenderView" listener="#{graficoBean.atualizar}" />
+		<div class="pfc-graficos">
+			<h:form id="periodo">
+				<div class="pfc-filtro">
+					<h:outputLabel for="mes" value="Mês/ano" />
+					<h:inputText id="mes" value="#{graficoBean.mes}" required="true" maxlength="7"
+						requiredMessage="Informe o mês e o ano." validatorMessage="Use MM/AAAA a partir de 01/1900.">
+						<f:validateRegex pattern="(0[1-9]|1[0-2])/(19[0-9]{2}|[2-9][0-9]{3})" />
+					</h:inputText>
+					<h:selectBooleanCheckbox id="futuros" value="#{graficoBean.futuros}" />
+					<h:outputLabel for="futuros" value="Incluir lançamentos futuros" />
+					<h:commandButton styleClass="btn" value="Consultar" />
+					<h:link outcome="/restrito/graficos" value="Mês atual" />
+				</div>
+				<h:message for="mes" styleClass="pfc-despesa" />
+				<div class="pfc-mes">
+					<h:commandButton styleClass="btn" value="&#8249;" title="Mês anterior" action="#{graficoBean.anterior}" />
+					<h2>#{graficoBean.titulo}</h2>
+					<h:commandButton styleClass="btn" value="&#8250;" title="Próximo mês" action="#{graficoBean.proximo}" />
+				</div>
+			</h:form>
+			<p class="pfc-corte">
+				<h:outputText value="Projeção até " rendered="#{graficoBean.projecao}" />
+				<h:outputText value="Lançamentos até " rendered="#{not graficoBean.projecao}" />
+				#{graficoBean.dataCorte}
+			</p>
+			<h:outputText rendered="#{graficoBean.projecao}" value="A projeção inclui pendências em aberto e lançamentos futuros até a data indicada." />
+			<ui:fragment rendered="#{graficoBean.mesFuturo and not graficoBean.futuros}">
+				<p>Para ver a projeção deste mês, marque "Incluir lançamentos futuros" e clique em Consultar.</p>
+			</ui:fragment>
+			<ui:fragment rendered="#{not graficoBean.mesFuturo or graficoBean.futuros}">
+				<ui:include src="/templates/resumo.xhtml">
+					<ui:param name="resumo" value="#{graficoBean.resumo}" />
+					<ui:param name="rotuloSaldo" value="#{graficoBean.projecao ? 'Saldo projetado' : 'Saldo acumulado'}" />
+				</ui:include>
+				<div class="pfc-divisao">
+					<ui:include src="/templates/porCategoria.xhtml">
+						<ui:param name="titulo" value="Receitas" />
+						<ui:param name="tipo" value="receitas" />
+						<ui:param name="classe" value="pfc-receita" />
+						<ui:param name="grupo" value="#{graficoBean.resumo.atual.receitas}" />
+					</ui:include>
+					<ui:include src="/templates/porCategoria.xhtml">
+						<ui:param name="titulo" value="Despesas" />
+						<ui:param name="tipo" value="despesas" />
+						<ui:param name="classe" value="pfc-despesa" />
+						<ui:param name="grupo" value="#{graficoBean.resumo.atual.despesas}" />
+					</ui:include>
+				</div>
+				<table class="pfc-historico">
+					<caption>Histórico de seis meses</caption>
+					<thead><tr>
+						<th scope="col">Mês</th>
+						<th scope="col" class="pfc-receita">Receitas</th>
+						<th scope="col" class="pfc-despesa">Despesas</th>
+						<th scope="col">Resultado</th>
+					</tr></thead>
+					<tbody>
+						<ui:repeat value="#{graficoBean.resumo.historico}" var="mes">
+							<tr>
+								<th scope="row">#{mes.rotulo}</th>
+								<td class="pfc-receita">
+									<div class="pfc-trilho" aria-hidden="true"><span style="width: #{mes.receitas.largura}%"></span></div>
+									<h:outputText value="#{mes.receitas.total}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText>
+								</td>
+								<td class="pfc-despesa">
+									<div class="pfc-trilho" aria-hidden="true"><span style="width: #{mes.despesas.largura}%"></span></div>
+									<h:outputText value="#{mes.despesas.total}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText>
+								</td>
+								<td><h:outputText value="#{mes.resultado}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText></td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</ui:fragment>
+		</div>
+	</ui:define>
+</ui:composition>

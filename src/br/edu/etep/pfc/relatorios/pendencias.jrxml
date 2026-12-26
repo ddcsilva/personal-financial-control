@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+	name="pendencias" language="java" pageWidth="595" pageHeight="842"
+	columnWidth="555" leftMargin="20" rightMargin="20" topMargin="24" bottomMargin="24">
+	<style name="cabecalho" mode="Opaque" forecolor="#303B44" backcolor="#E1E5E8" isBold="true"/>
+	<style name="linha" forecolor="#28343E"/>
+	<style name="total" mode="Opaque" forecolor="#27333F" backcolor="#EEF1F3" isBold="true"/>
+	<parameter name="codigoUsuario" class="java.lang.Integer"/>
+	<parameter name="numeroConta" class="java.lang.Integer"/>
+	<parameter name="dataInicial" class="java.util.Date"/>
+	<parameter name="dataFinal" class="java.util.Date"/>
+	<queryString><![CDATA[
+SELECT co.descricaoConta, c.descricao AS categoria,
+       l.descricao AS detalhe, l.vencimento, l.valor * c.fator AS valor
+FROM lancamento l
+JOIN categoria c ON c.codigo = l.categoria
+JOIN conta co ON co.codigoConta = l.conta AND co.codigoUsuario = l.usuario
+WHERE l.conta = $P{numeroConta} AND l.usuario = $P{codigoUsuario}
+  AND l.transferencia IS NULL AND l.pendente = 1
+  AND l.vencimento BETWEEN $P{dataInicial} AND $P{dataFinal}
+ORDER BY l.vencimento, l.codigo
+	]]></queryString>
+	<field name="descricaoConta" class="java.lang.String"/>
+	<field name="vencimento" class="java.sql.Date"/>
+	<field name="detalhe" class="java.lang.String"/>
+	<field name="categoria" class="java.lang.String"/>
+	<field name="valor" class="java.math.BigDecimal"/>
+	<variable name="movimento" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{valor}]]></variableExpression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<title>
+		<band height="52">
+			<rectangle radius="3">
+				<reportElement mode="Opaque" x="4" y="4" width="31" height="34" backcolor="#AC101A"/>
+				<graphicElement><pen lineWidth="0"/></graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="9" y="13" width="7" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="12" y="10" width="1" height="7" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="20" y="13" width="7" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="9" y="22" width="7" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="20" y="22" width="10" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="9" y="30" width="21" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="linha" x="38" y="0" width="65" height="42"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="23" isBold="true"/></textElement>
+				<text><![CDATA[PFC]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="linha" x="103" y="0" width="452" height="42"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="18" isBold="true"/></textElement>
+				<text><![CDATA[Contas a pagar e a receber]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="45" width="555" height="1" forecolor="#AC101A"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="46">
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="0" y="0" width="555" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{descricaoConta} + "     |     " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{dataInicial}) + " a " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{dataFinal})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="linha" x="0" y="21" width="555" height="20"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+				<text><![CDATA[Saldos em aberto por vencimento. A baixa de cada item é feita na Agenda.]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="24">
+			<staticText>
+				<reportElement style="cabecalho" x="0" y="0" width="85" height="24"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Vencimento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecalho" x="85" y="0" width="190" height="24"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Descrição]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecalho" x="275" y="0" width="160" height="24"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Categoria]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecalho" x="435" y="0" width="120" height="24"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Valor (R$)]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21">
+			<textField pattern="dd/MM/yyyy">
+				<reportElement style="linha" x="0" y="0" width="85" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{vencimento}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="85" y="0" width="190" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{detalhe}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="275" y="0" width="160" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{categoria}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement style="linha" x="435" y="0" width="120" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.math.BigDecimal"><![CDATA[$F{valor}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="29">
+			<line>
+				<reportElement x="0" y="2" width="555" height="1" forecolor="#AC101A"/>
+				<graphicElement><pen lineWidth="1"/></graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="linha" x="0" y="4" width="230" height="22"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+				<text><![CDATA[PFC   /   Personal Financial Control]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="230" y="4" width="205" height="22"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Emitido em " + new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="435" y="4" width="120" height="22"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="26">
+			<staticText>
+				<reportElement style="total" x="0" y="2" width="435" height="22"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Resultado do período]]></text>
+			</staticText>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement style="total" x="435" y="2" width="120" height="22"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.math.BigDecimal"><![CDATA[$V{movimento}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

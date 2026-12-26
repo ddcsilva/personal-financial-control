@@ -1,0 +1,29 @@
+# Ambiente local e arquivos históricos confidenciais
+.env*
+!.env.example
+/WebContent/META-INF/context.xml
+/src/**/*.pdf
+*.sql
+*.dump
+*.log
+*.bak
+*.zip
+*.tar.gz
+*.pem
+*.key
+
+# Compilação, IDE e ferramentas de teste
+/build/
+/target/
+*.class
+*.jasper
+*.jar
+node_modules/
+test-results/
+playwright-report/
+.settings/
+.classpath
+.project
+.idea/
+.vscode/
+.DS_Store

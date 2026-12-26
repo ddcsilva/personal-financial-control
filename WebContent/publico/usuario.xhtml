@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	template="/templates/login.xhtml">
+	<ui:define name="titulo">Cadastro de usuários - PFC</ui:define>
+	<ui:define name="corpo">
+		<h:form id="cadastro" styleClass="pfc-formulario">
+			<p:messages />
+			<h:inputHidden value="#{usuarioBean.usuario.codigoUsuario}" />
+			<fieldset>
+				<legend>Dados pessoais</legend>
+				<div class="pfc-dados">
+					<div class="largo">
+						<h:outputLabel for="nome" value="Nome" />
+						<h:inputText id="nome" value="#{usuarioBean.usuario.nomeUsuario}" maxlength="30"
+							required="true" requiredMessage="Informe seu nome." validatorMessage="Informe seu nome.">
+							<f:validateRegex pattern=".*\S.*" />
+						</h:inputText>
+					</div>
+					<div>
+						<h:outputLabel for="data" value="Nascimento (dd/mm/aaaa)" />
+						<h:inputText id="data" value="#{usuarioBean.usuario.nascimentoUsuario}" maxlength="10"
+							required="true" requiredMessage="Informe sua data de nascimento." converterMessage="Data inválida. Use dd/mm/aaaa.">
+							<f:convertDateTime pattern="dd/MM/yyyy" />
+						</h:inputText>
+					</div>
+					<div>
+						<h:outputLabel for="celular" value="Celular (opcional)" />
+						<h:inputText id="celular" maxlength="25" value="#{usuarioBean.usuario.celularUsuario}" />
+					</div>
+					<div class="largo">
+						<h:outputLabel for="email" value="E-mail" />
+						<h:inputText id="email" value="#{usuarioBean.usuario.emailUsuario}" maxlength="50"
+							required="true" requiredMessage="Informe seu e-mail." validatorMessage="E-mail inválido">
+							<f:validateRegex pattern="[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+" />
+						</h:inputText>
+					</div>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>Acesso ao PFC</legend>
+				<div class="pfc-dados">
+					<div>
+						<h:outputLabel for="login" value="Login" />
+						<h:inputText id="login" readonly="#{not empty contextoBean.usuarioLogado}"
+							value="#{usuarioBean.usuario.loginUsuario}" maxlength="15" required="true" requiredMessage="Informe o login."
+							validatorMessage="Login deve ter de 5 a 15 caracteres. Use letras minúsculas, números, ponto ou sublinhado.">
+							<f:validateRegex pattern="[a-z0-9._]{5,15}" />
+						</h:inputText>
+					</div>
+					<div>
+						<h:outputLabel for="senha" value="#{empty contextoBean.usuarioLogado ? 'Senha' : 'Nova senha (opcional)'}" />
+						<h:inputSecret id="senha" value="#{usuarioBean.usuario.senhaUsuario}" maxlength="72" redisplay="false"
+							required="#{empty contextoBean.usuarioLogado}" requiredMessage="Informe a senha." />
+					</div>
+					<div>
+						<h:outputLabel for="confirmarSenha" value="Confirme a senha" />
+						<h:inputSecret id="confirmarSenha" value="#{usuarioBean.confirmarSenha}" maxlength="72" redisplay="false"
+							required="#{empty contextoBean.usuarioLogado}" requiredMessage="Confirme a senha." />
+					</div>
+				</div>
+				<small>#{empty contextoBean.usuarioLogado ? 'Use de 5 a 15 caracteres no login, com letras minúsculas, números, ponto ou sublinhado.' : 'Para manter a senha atual, deixe os dois campos de senha em branco.'}</small>
+			</fieldset>
+			<ui:fragment rendered="#{empty contextoBean.usuarioLogado}">
+				<fieldset>
+					<legend>Primeira conta</legend>
+					<div class="pfc-dados">
+						<div class="largo">
+							<h:outputLabel for="descricao" value="Descrição da conta" />
+							<h:inputText id="descricao" value="#{usuarioBean.conta.descricaoConta}" maxlength="45" required="true"
+								requiredMessage="Informe a descrição da conta." validatorMessage="Informe a descrição da conta.">
+								<f:validateRegex pattern=".*\S.*" />
+							</h:inputText>
+						</div>
+						<div>
+							<h:outputLabel for="saldoInicial" value="Saldo inicial (R$)" />
+							<h:inputText id="saldoInicial" value="#{usuarioBean.conta.saldoInicialConta}" converter="valor" />
+						</div>
+					</div>
+				</fieldset>
+			</ui:fragment>
+			<p:commandButton value="Salvar" action="#{usuarioBean.salvar}" ajax="false" />
+		</h:form>
+	</ui:define>
+</ui:composition>

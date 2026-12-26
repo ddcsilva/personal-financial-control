@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+	<h:form id="edicao">
+		<h:messages styleClass="pfc-aviso" />
+		<h:inputHidden id="conta" value="#{lancamentoBean.contaFormulario}" />
+		<h:inputHidden id="operacao" value="#{lancamentoBean.operacao}" />
+		<h:inputHidden id="codigo" value="#{lancamentoBean.editado.lancamento}" />
+		<div class="pfc-registro">
+			<div>
+				<label for="edicao:data_input">Data</label>
+				<p:calendar id="data" value="#{lancamentoBean.editado.data}" pattern="dd/MM/yyyy" converter="dataCalendario"
+					required="true" requiredMessage="Informe a data." converterMessage="Data inválida." />
+			</div>
+			<div class="pfc-categoria">
+				<h:outputLabel for="categoria" value="Categoria" />
+				<h:selectOneMenu id="categoria" value="#{lancamentoBean.editado.categoria}" required="true" requiredMessage="Escolha a categoria.">
+					<f:selectItems value="#{categoriaBean.categoriasSelect}" />
+				</h:selectOneMenu>
+			</div>
+			<div class="pfc-descricao">
+				<h:outputLabel for="descricao" value="Descrição" />
+				<h:inputText id="descricao" maxlength="255" value="#{lancamentoBean.editado.descricao}" required="true"
+					requiredMessage="Informe a descrição." validatorMessage="Informe a descrição.">
+					<f:validateRegex pattern=".*\S.*" />
+				</h:inputText>
+			</div>
+			<div>
+				<h:outputLabel for="valor" value="Valor (R$)" />
+				<h:inputText id="valor" converter="valor" value="#{lancamentoBean.editado.valor}" required="true" requiredMessage="Informe o valor." />
+			</div>
+		</div>
+		<h:panelGroup rendered="#{empty lancamentoBean.editado.lancamento}" layout="block" styleClass="pfc-serie">
+			<h:selectOneRadio id="tipo" value="#{lancamentoBean.tipo}">
+				<f:selectItem itemValue="unico" itemLabel="Único" />
+				<f:selectItem itemValue="mensal" itemLabel="Repetir valor mensal" />
+				<f:selectItem itemValue="parcelado" itemLabel="Parcelar total" />
+			</h:selectOneRadio>
+			<h:outputLabel for="quantidade" value="Meses" />
+			<h:inputText id="quantidade" title="Para repetições ou parcelas, use de 2 a 120 meses." value="#{lancamentoBean.quantidade}" maxlength="3" label="Meses" />
+			<h:selectBooleanCheckbox id="pendente" value="#{lancamentoBean.editado.pendente}" />
+			<h:outputLabel for="pendente" value="Em aberto até confirmar na Agenda" />
+		</h:panelGroup>
+		<div class="pfc-operacoes">
+			<p:commandButton value="Novo" action="#{lancamentoBean.novo}" process="@this" update="edicao" />
+			<p:commandButton value="Salvar" action="#{lancamentoBean.salvar}" ajax="false" />
+		</div>
+	</h:form>
+</ui:composition>

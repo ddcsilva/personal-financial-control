@@ -1,0 +1,13 @@
+*
+!docker/PFC.xml
+!src/
+src/**/*.pdf
+!WebContent/
+WebContent/META-INF/context.xml
+!docker/CompilarRelatorios.java
+!test/java/
+
+!docker/dependencias.lock
+!docker/baixar-dependencias.sh
+src/**/*.jasper
+WebContent/WEB-INF/lib/

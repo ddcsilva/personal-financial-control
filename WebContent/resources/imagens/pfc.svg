@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>PFC</title>
+  <defs>
+    <linearGradient id="vinho" x2="0" y2="1">
+      <stop stop-color="#ce2631"/>
+      <stop offset="1" stop-color="#970910"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#vinho)" d="M5 8a5 5 0 0 1 5-5h32l17 17v35a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5Z"/>
+  <path fill="#870d14" d="M42 3v13a4 4 0 0 0 4 4h13Z"/>
+  <path fill="#fff" d="M16 13h4v5h5v4h-5v5h-4v-5h-5v-4h5zm-5 20h14v4H11zm19-15h8v4h-8zm0 15h21v4H30zM12 46h39v4H12z"/>
+</svg>

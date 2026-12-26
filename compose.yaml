@@ -1,0 +1,53 @@
+services:
+  db:
+    image: docker.io/library/mysql:5.7.44
+    command:
+      - --lower-case-table-names=1
+      - --character-set-server=utf8
+      - --collation-server=utf8_general_ci
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: pfc
+      MYSQL_USER: pfc
+      MYSQL_PASSWORD: ${PFC_DB_PASSWORD:-pfc-local}
+    volumes:
+      - dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u pfc pfc -e "SELECT 1"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+  mail:
+    image: docker.io/axllent/mailpit:v1.22.3
+    restart: unless-stopped
+
+  web:
+    build: .
+    environment:
+      PFC_DB_PASSWORD: ${PFC_DB_PASSWORD:-pfc-local}
+      PFC_DEMO: ${PFC_DEMO:-}
+      PFC_SESSION_COOKIE: JSESSIONID${PFC_DEMO:-}
+      PFC_URL: http://${PFC_HOST:-localhost}:${PFC_PORTA:-2014}/PFC
+      CATALINA_OPTS: >-
+        -Dorg.apache.tomcat.util.digester.PROPERTY_SOURCE=org.apache.tomcat.util.digester.EnvironmentPropertySource
+        -Duser.language=pt -Duser.country=BR -Duser.timezone=America/Sao_Paulo
+    ports:
+      - "127.0.0.1:${PFC_PORTA:-2014}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/PFC/publico/login.jsf"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  dados:

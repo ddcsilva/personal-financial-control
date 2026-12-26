@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/templates/principal.xhtml">
+	<ui:define name="titulo">Agenda financeira - PFC</ui:define>
+	<ui:define name="corpo">
+		<div class="pfc-painel">
+			<h2>Agenda financeira</h2>
+			<ui:fragment rendered="#{empty contextoBean.contaAtiva}">
+				<p>Cadastre a primeira conta para usar esta tela.</p>
+				<h:link value="Cadastrar conta" outcome="/restrito/conta" />
+			</ui:fragment>
+			<ui:fragment rendered="#{not empty contextoBean.contaAtiva}">
+				<h:form id="mes">
+					<div class="pfc-linha">
+						<h:panelGroup rendered="#{not periodoBean.abertos}">
+							<h:commandButton value="&#8249;" title="Mês anterior" styleClass="btn" action="#{periodoBean.anterior}" />
+							<strong class="pfc-titulo-mes">#{periodoBean.titulo}</strong>
+							<h:commandButton value="&#8250;" title="Próximo mês" styleClass="btn" action="#{periodoBean.proximo}" />
+							<h:inputText id="periodo" value="#{periodoBean.mes}" maxlength="7" required="true" title="Mês/ano"
+									requiredMessage="Informe mês e ano." validatorMessage="Use MM/AAAA a partir de 01/1900.">
+								<f:validateRegex pattern="(0[1-9]|1[0-2])/(19[0-9]{2}|[2-9][0-9]{3})" />
+							</h:inputText>
+							<h:commandButton value="Consultar" styleClass="btn" />
+							<h:link outcome="/restrito/agenda" value="Mês atual" />
+						</h:panelGroup>
+						<h:commandButton styleClass="btn" value="#{periodoBean.abertos ? 'Voltar ao calendário' : 'Todas as pendências'}" action="#{periodoBean.alternar}" />
+					</div>
+				</h:form>
+				<h:messages styleClass="avisos" />
+
+				<div class="pfc-linha pfc-caixa">
+					<span class="pfc-despesa">A pagar <strong><h:outputText value="#{planejamentoBean.totalAberto(false)}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText></strong></span>
+					<span class="pfc-receita">A receber <strong><h:outputText value="#{planejamentoBean.totalAberto(true)}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText></strong></span>
+					<h:link outcome="/restrito/lancamento" value="Novo lançamento" />
+				</div>
+				<ui:fragment rendered="#{not periodoBean.abertos}">
+					<h:form id="calendario">
+					<div class="pfc-calendario">
+						<b>Dom</b><b>Seg</b><b>Ter</b><b>Qua</b><b>Qui</b><b>Sex</b><b>Sáb</b>
+						<ui:repeat value="#{planejamentoBean.dias}" var="dia">
+							<div class="#{dia.hoje ? 'hoje' : ''} #{dia.abertos gt 0 ? 'aberto' : ''}">
+								<strong>#{dia.numero}</strong>
+								<h:commandLink value="#{dia.movimentos} mov." title="Ver dia #{dia.numero}" rendered="#{dia.movimentos gt 0}" action="#{periodoBean.selecionarDia(dia.numero)}" />
+								<h:outputText styleClass="pfc-abertos" value="#{dia.abertos} em aberto" rendered="#{dia.abertos gt 0}" />
+							</div>
+						</ui:repeat>
+					</div>
+					<h:panelGroup rendered="#{periodoBean.dia gt 0}">
+						Movimentos do dia #{periodoBean.dia} &#183;
+						<h:commandLink value="Mostrar mês inteiro" action="#{periodoBean.selecionarDia(0)}" />
+					</h:panelGroup>
+					</h:form>
+				</ui:fragment>
+				<h:form id="agenda">
+					<h:inputHidden value="#{planejamentoBean.contaEnviada}" />
+					<h:outputText value="Nenhum lançamento para exibir." rendered="#{empty planejamentoBean.detalhes}" />
+					<h:panelGroup rendered="#{not empty planejamentoBean.detalhes}" layout="block" styleClass="pfc-linha">
+						<h:outputLabel for="baixa" value="Data de pagamento ou recebimento" />
+						<h:inputText id="baixa" value="#{planejamentoBean.baixa}" converter="dataCalendario" converterMessage="Data de quitação inválida." />
+						<small>Use o botão na linha desejada.</small>
+					</h:panelGroup>
+					<h:dataTable value="#{planejamentoBean.detalhes}" var="l" styleClass="pfc-tabela" rendered="#{not empty planejamentoBean.detalhes}">
+						<h:column>
+							<f:facet name="header">Data / vencimento</f:facet>
+							<h:outputText value="#{l.dataAgenda}"><f:convertDateTime pattern="dd/MM/yyyy" /></h:outputText>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Descrição</f:facet>
+							<h:outputText value="#{l.descricao}" />
+						</h:column>
+						<h:column>
+							<f:facet name="header">Valor</f:facet>
+							<h:outputText value="#{l.valorAssinado}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Situação</f:facet>
+							<h:outputText value="#{l.situacao}" />
+							<h:outputText styleClass="pfc-baixa" rendered="#{not empty l.vencimento and not l.pendente}" value="#{l.data}">
+								<f:convertDateTime pattern="dd/MM/yyyy" />
+							</h:outputText>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Ação</f:facet>
+							<h:commandLink value="#{l.receita ? 'Receber' : 'Pagar'}" action="#{planejamentoBean.alterarBaixa(true)}" rendered="#{l.pendente}">
+								<f:param name="item" value="#{l.lancamento}" />
+							</h:commandLink>
+							<h:commandLink value="Reabrir" action="#{planejamentoBean.alterarBaixa(false)}" rendered="#{not empty l.vencimento and not l.pendente}">
+								<f:param name="item" value="#{l.lancamento}" />
+							</h:commandLink>
+						</h:column>
+					</h:dataTable>
+				</h:form>
+				<p>Marque "Em aberto" ao registrar uma conta a pagar ou a receber. Ela permanece no calendário pelo vencimento e entra no saldo na data de quitação.</p>
+			</ui:fragment>
+		</div>
+	</ui:define>
+</ui:composition>

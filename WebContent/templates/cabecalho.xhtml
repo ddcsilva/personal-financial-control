@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+	<header class="pfc-topo">
+		<h1>
+			<img src="#{request.contextPath}/resources/imagens/pfc.svg" alt="" width="54" height="54" />
+			<span>Personal Financial <strong>Control</strong></span>
+		</h1>
+		<p class="pfc-lema">Controle seu dinheiro para ele não te controlar!</p>
+		<div class="pfc-sessao">
+			<h:outputText styleClass="pfc-demo" rendered="#{dataPFC.demonstracao}" value="Demonstração &#8226; 15/12/2015" />
+			<ui:fragment rendered="#{not empty request.remoteUser}">
+				<h:outputText value="Usuário Conectado: #{request.remoteUser}" />
+				<a href="#{request.contextPath}/j_spring_security_logout">Logoff</a>
+			</ui:fragment>
+		</div>
+	</header>
+</ui:composition>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	template="/templates/principal.xhtml">
+	<ui:define name="titulo">Administração - PFC</ui:define>
+	<ui:define name="corpo">
+		<section class="pfc-painel">
+			<h2>Área Administrativa</h2>
+			<p>Use o escudo para conceder ou retirar a permissão de administrador. A coluna Ativo controla o acesso do usuário.</p>
+			<h:form id="usuarios">
+				<p:messages />
+				<p:dataTable id="table" styleClass="pfc-lista" var="usuario" value="#{usuarioBean.lista}" rows="5"
+					paginator="true" paginatorTemplate="{PreviousPageLink} {PageLinks} {NextPageLink}" emptyMessage="Nenhum registro">
+					<p:column headerText="Código"><h:outputText value="#{usuario.codigoUsuario}" /></p:column>
+					<p:column headerText="Login" styleClass="pfc-nome"><h:outputText value="#{usuario.loginUsuario}" /></p:column>
+					<p:column headerText="Nome" styleClass="pfc-nome"><h:outputText value="#{usuario.nomeUsuario}" /></p:column>
+					<p:column headerText="Contato" styleClass="pfc-nome">
+						<h:outputLink value="mailto:#{usuario.emailUsuario}"><h:outputText value="#{usuario.emailUsuario}" /></h:outputLink>
+						<h:panelGroup rendered="#{not empty usuario.celularUsuario}" layout="block" styleClass="pfc-celular">
+							<h:outputText value="#{usuario.celularUsuario}" />
+						</h:panelGroup>
+					</p:column>
+					<p:column headerText="Administrador">
+						<h:commandLink action="#{usuarioBean.atribuiPermissao(usuario, 'ROLE_ADMINISTRADOR')}"
+							title="#{usuario.permissao.contains('ROLE_ADMINISTRADOR') ? 'Retirar permissão de administrador' : 'Conceder permissão de administrador'}">
+							<f:param name="codigoLinha" value="#{usuario.codigoUsuario}" />
+							<h:graphicImage library="imagens" name="ROLE_ADMINISTRADOR_#{usuario.permissao.contains('ROLE_ADMINISTRADOR')}.png"
+								alt="#{usuario.permissao.contains('ROLE_ADMINISTRADOR') ? 'Administrador' : 'Usuário comum'}" />
+						</h:commandLink>
+					</p:column>
+					<p:column headerText="Ativo">
+						<h:commandLink title="#{usuario.ativoUsuario ? 'Desativar' : 'Ativar'}" action="#{usuarioBean.ativar}">
+							<f:param name="codigoLinha" value="#{usuario.codigoUsuario}" />
+							<f:setPropertyActionListener target="#{usuarioBean.usuario}" value="#{usuario}" />
+							<h:graphicImage library="imagens" name="usuario_ativo_#{usuario.ativoUsuario}.png" alt="#{usuario.ativoUsuario ? 'Ativo' : 'Inativo'}" />
+						</h:commandLink>
+					</p:column>
+					<p:column headerText="Ações">
+						<h:commandLink title="Editar usuário" action="#{usuarioBean.editar}">
+							<f:param name="codigoLinha" value="#{usuario.codigoUsuario}" />
+							<f:setPropertyActionListener target="#{usuarioBean.usuario}" value="#{usuario}" />
+							<h:graphicImage library="imagens" name="editar.png" alt="Editar" />
+						</h:commandLink>
+						<h:commandLink title="Excluir usuário" action="#{usuarioBean.excluir}"
+							onclick="if (!confirm('Excluir este usuário e todas as suas contas e categorias?')) return false;">
+							<f:param name="codigoLinha" value="#{usuario.codigoUsuario}" />
+							<f:setPropertyActionListener target="#{usuarioBean.usuario}" value="#{usuario}" />
+							<h:graphicImage library="imagens" name="excluir.png" alt="Excluir" />
+						</h:commandLink>
+					</p:column>
+				</p:dataTable>
+			</h:form>
+		</section>
+	</ui:define>
+</ui:composition>

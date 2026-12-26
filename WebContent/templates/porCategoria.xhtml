@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+	<div class="pfc-categorias #{classe}">
+		<h3>#{titulo} por categoria</h3>
+		<h:outputText rendered="#{empty grupo.categorias}" value="Sem #{tipo} no período." />
+		<ui:repeat value="#{grupo.categorias}" var="item">
+			<div class="pfc-parcela">
+				<span class="pfc-nome"><h:outputText value="#{item.descricao}" /></span>
+				<h:outputText value="#{item.valor}">
+					<f:convertNumber type="currency" currencySymbol="R$" />
+				</h:outputText>
+				<span class="pfc-fracao"><h:outputText value="#{item.percentual}">
+					<f:convertNumber maxFractionDigits="2" />
+				</h:outputText>%</span>
+			</div>
+			<div class="pfc-trilho" aria-hidden="true"><span style="width: #{item.percentual}%"></span></div>
+		</ui:repeat>
+	</div>
+</ui:composition>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/templates/principal.xhtml">
+	<ui:define name="titulo">Orçamento mensal - PFC</ui:define>
+	<ui:define name="corpo">
+		<div class="pfc-painel">
+			<h2>Orçamento mensal</h2>
+			<ui:fragment rendered="#{empty contextoBean.contaAtiva}">
+				<p>Cadastre a primeira conta para usar esta tela.</p>
+				<h:link value="Cadastrar conta" outcome="/restrito/conta" />
+			</ui:fragment>
+			<ui:fragment rendered="#{not empty contextoBean.contaAtiva}">
+				<h:form id="mes">
+					<div class="pfc-linha">
+						<h:panelGroup rendered="#{not periodoBean.abertos}">
+							<h:commandButton value="&#8249;" title="Mês anterior" styleClass="btn" action="#{periodoBean.anterior}" />
+							<strong class="pfc-titulo-mes">#{periodoBean.titulo}</strong>
+							<h:commandButton value="&#8250;" title="Próximo mês" styleClass="btn" action="#{periodoBean.proximo}" />
+							<h:inputText id="periodo" value="#{periodoBean.mes}" maxlength="7" required="true" title="Mês/ano"
+									requiredMessage="Informe mês e ano." validatorMessage="Use MM/AAAA a partir de 01/1900.">
+								<f:validateRegex pattern="(0[1-9]|1[0-2])/(19[0-9]{2}|[2-9][0-9]{3})" />
+							</h:inputText>
+							<h:commandButton value="Consultar" styleClass="btn" />
+							<h:link outcome="/restrito/orcamento" value="Mês atual" />
+						</h:panelGroup>
+					</div>
+				</h:form>
+				<h:messages styleClass="avisos" />
+
+				<h:form id="orcamento">
+					<h:inputHidden value="#{planejamentoBean.contaEnviada}" />
+					<div class="pfc-linha pfc-caixa">
+						<h:outputLabel for="categoria" value="Despesa" />
+						<h:selectOneMenu id="categoria" value="#{planejamentoBean.categoria}" required="true" requiredMessage="Escolha uma categoria.">
+							<f:selectItem itemLabel="Escolha a categoria" itemValue="" />
+							<f:selectItems value="#{categoriaBean.despesas}" />
+						</h:selectOneMenu>
+						<h:outputLabel for="limite" value="Limite (R$)" />
+						<h:inputText id="limite" converter="valor" value="#{planejamentoBean.limite}" required="true" requiredMessage="Informe o limite." />
+						<h:commandButton value="Salvar limite" styleClass="btn" action="#{planejamentoBean.salvar}" />
+					</div>
+				</h:form>
+				<p>Escolha a mesma categoria para atualizar o limite. Cada limite considera apenas as despesas realizadas na categoria selecionada.</p>
+				<h:form id="limites">
+					<h:inputHidden value="#{planejamentoBean.contaEnviada}" />
+					<h:outputText value="Nenhum limite definido neste mês." rendered="#{empty planejamentoBean.limites}" />
+					<h:dataTable value="#{planejamentoBean.limites}" var="o" styleClass="pfc-tabela" rendered="#{not empty planejamentoBean.limites}">
+						<h:column>
+							<f:facet name="header">Categoria</f:facet>
+							<h:outputText value="#{o.categoria.descricao}" />
+						</h:column>
+						<h:column>
+							<f:facet name="header">Planejado</f:facet>
+							<h:outputText value="#{o.planejado}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Realizado</f:facet>
+							<h:outputText value="#{o.realizado}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Disponível</f:facet>
+							<h:outputText value="#{o.disponivel}"><f:convertNumber type="currency" currencySymbol="R$" /></h:outputText>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Utilização</f:facet>
+							<div class="pfc-uso #{o.disponivel lt 0 ? 'excesso' : o.disponivel.signum() eq 0 ? 'limite' : ''}">
+								<h:outputText value="#{o.percentual}"><f:convertNumber maxFractionDigits="2" /></h:outputText>% &#183; #{o.estado}
+								<div class="pfc-barra"><span style="width: #{o.percentual gt 100 ? 100 : o.percentual}%"></span></div>
+							</div>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Ação</f:facet>
+							<h:commandLink value="Remover" action="#{planejamentoBean.remover}" onclick="if (!confirm('Remover somente este limite?')) return false;">
+								<f:param name="item" value="#{o.codigo}" />
+							</h:commandLink>
+						</h:column>
+					</h:dataTable>
+				</h:form>
+			</ui:fragment>
+		</div>
+	</ui:define>
+</ui:composition>

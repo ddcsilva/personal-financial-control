@@ -1,0 +1,10 @@
+{
+  "name": "pfc-testes",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-concurrency=1 integracao.cjs demonstracao.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	template="/templates/login.xhtml">
+	<ui:define name="titulo">Acesso - PFC</ui:define>
+	<ui:define name="corpo">
+		<section class="login">
+			<h2>
+				<img src="#{request.contextPath}/resources/imagens/pfc.svg" width="28" height="28" alt="" />
+				Acesso ao PFC
+			</h2>
+			<h:panelGroup layout="block" styleClass="pfc-aviso" rendered="#{not empty param.login_error}">
+				Erro ao efetuar o login. Confira o usuário e a senha.
+			</h:panelGroup>
+			<form id="login" method="post" action="#{request.contextPath}/j_spring_security_check">
+				<label for="usuario">Usuário</label>
+				<input type="text" id="usuario" name="j_username" autocomplete="username" />
+				<label for="senha">Senha</label>
+				<input type="password" id="senha" name="j_password" autocomplete="current-password" />
+				<div class="pfc-entrar">
+					<label><input type="checkbox" name="_spring_security_remember_me" /> Entrar automaticamente</label>
+					<input type="submit" value="Acessar" />
+				</div>
+			</form>
+			<div class="login-help"><h:link outcome="/publico/recuperar" value="Esqueceu sua senha?" /></div>
+		</section>
+		<h:panelGroup rendered="#{dataPFC.demonstracao}" layout="block" styleClass="pfc-acesso-demo">
+			Para conhecer o PFC, entre com o usuário <strong>marina</strong> e a senha <strong>pfc2015</strong>.
+		</h:panelGroup>
+	</ui:define>
+</ui:composition>

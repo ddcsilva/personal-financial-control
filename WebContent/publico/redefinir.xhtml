@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/templates/login.xhtml">
+	<ui:define name="titulo">Redefinir senha - PFC</ui:define>
+	<ui:define name="corpo">
+		<div class="pfc-painel">
+			<h2>Redefinir senha</h2>
+			<h:form id="redefinir">
+			<h:messages styleClass="avisos" />
+			<h:inputHidden id="chave" value="#{perfilBean.chave}" />
+			<h:panelGroup rendered="#{not perfilBean.concluido}">
+				<h:panelGrid columns="2" styleClass="pfc-campos">
+					<h:outputLabel for="senha" value="Nova senha" />
+				<h:inputSecret id="senha" value="#{perfilBean.senha}" maxlength="72" redisplay="false" />
+				<h:outputLabel for="confirmar" value="Confirmar nova senha" />
+				<h:inputSecret id="confirmar" value="#{perfilBean.confirmar}" maxlength="72" redisplay="false" />
+				</h:panelGrid>
+				<h:commandButton styleClass="btn" value="Redefinir senha" action="#{perfilBean.redefinir}" />
+			</h:panelGroup>
+			<h:link outcome="/publico/login" value="Voltar ao login" />
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>

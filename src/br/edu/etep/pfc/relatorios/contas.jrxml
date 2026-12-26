@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+	name="contas" language="java" pageWidth="595" pageHeight="842"
+	columnWidth="555" leftMargin="20" rightMargin="20" topMargin="24" bottomMargin="24">
+	<style name="cabecalho" mode="Opaque" forecolor="#303B44" backcolor="#E1E5E8" isBold="true"/>
+	<style name="linha" forecolor="#28343E"/>
+	<style name="total" mode="Opaque" forecolor="#27333F" backcolor="#EEF1F3" isBold="true"/>
+	<parameter name="codigoUsuario" class="java.lang.Integer"/>
+	<queryString><![CDATA[
+SELECT c.codigoConta, c.descricaoConta, c.dataCadastroConta,
+       c.saldoInicialConta, u.nomeUsuario
+FROM conta c JOIN usuario u ON u.codigoUsuario = c.codigoUsuario
+WHERE c.codigoUsuario = $P{codigoUsuario}
+ORDER BY c.codigoConta
+	]]></queryString>
+	<field name="nomeUsuario" class="java.lang.String"/>
+	<field name="codigoConta" class="java.lang.Integer"/>
+	<field name="descricaoConta" class="java.lang.String"/>
+	<field name="dataCadastroConta" class="java.sql.Timestamp"/>
+	<field name="saldoInicialConta" class="java.lang.Float"/>
+	<title>
+		<band height="52">
+			<rectangle radius="3">
+				<reportElement mode="Opaque" x="4" y="4" width="31" height="34" backcolor="#AC101A"/>
+				<graphicElement><pen lineWidth="0"/></graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="9" y="13" width="7" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="12" y="10" width="1" height="7" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="20" y="13" width="7" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="9" y="22" width="7" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="20" y="22" width="10" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<line>
+				<reportElement x="9" y="30" width="21" height="1" forecolor="#FFFFFF"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="linha" x="38" y="0" width="65" height="42"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="23" isBold="true"/></textElement>
+				<text><![CDATA[PFC]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="linha" x="103" y="0" width="452" height="42"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="18" isBold="true"/></textElement>
+				<text><![CDATA[Listagem de Contas]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="45" width="555" height="1" forecolor="#AC101A"/>
+				<graphicElement><pen lineWidth="2"/></graphicElement>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="46">
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="0" y="0" width="555" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Titular   " + $F{nomeUsuario}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="linha" x="0" y="21" width="555" height="20"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+				<text><![CDATA[Os valores indicam o saldo inicial de cada conta na data de cadastro.]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="24">
+			<staticText>
+				<reportElement style="cabecalho" x="0" y="0" width="65" height="24"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Código]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecalho" x="65" y="0" width="250" height="24"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Conta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecalho" x="315" y="0" width="105" height="24"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Cadastro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecalho" x="420" y="0" width="135" height="24"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="10"/></textElement>
+				<text><![CDATA[Saldo inicial (R$)]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21">
+			<textField>
+				<reportElement style="linha" x="0" y="0" width="65" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{codigoConta}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="65" y="0" width="250" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{descricaoConta}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement style="linha" x="315" y="0" width="105" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.sql.Timestamp"><![CDATA[$F{dataCadastroConta}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement style="linha" x="420" y="0" width="135" height="21"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="10"/></textElement>
+				<textFieldExpression class="java.lang.Float"><![CDATA[$F{saldoInicialConta}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="29">
+			<line>
+				<reportElement x="0" y="2" width="555" height="1" forecolor="#AC101A"/>
+				<graphicElement><pen lineWidth="1"/></graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="linha" x="0" y="4" width="230" height="22"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+				<text><![CDATA[PFC   /   Personal Financial Control]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="230" y="4" width="205" height="22"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Emitido em " + new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="linha" x="435" y="4" width="120" height="22"/>
+				<box leftPadding="5" rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

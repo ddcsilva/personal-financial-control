@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:util="http://java.sun.com/jsf/composite/components/util">
+
+<ui:composition template="/templates/principal.xhtml">
+
+	<ui:define name="titulo">
+		Personal Financial Control
+	</ui:define>
+
+	<ui:define name="corpo">
+
+		<div class="pfc-inicio">
+			<h:link outcome="/restrito/graficos" value="Ver gráficos" />
+			<h2>Resumo do mês até hoje</h2>
+			<ui:include src="/templates/resumo.xhtml">
+				<ui:param name="resumo" value="#{lancamentoBean.resumoAtual}" />
+				<ui:param name="rotuloSaldo" value="Saldo de hoje" />
+			</ui:include>
+			<h:panelGroup layout="block" styleClass="pfc-caixa pfc-link-agenda" rendered="#{planejamentoBean.emAberto gt 0}">
+				Em aberto na conta <strong>#{planejamentoBean.emAberto}</strong>
+				&#160; &#183; &#160; Em atraso <strong>#{planejamentoBean.atrasadas}</strong>
+				<h:link outcome="/restrito/agenda" value="Ver pendências">
+					<f:param name="abertas" value="sim" />
+				</h:link>
+			</h:panelGroup>
+		</div>
+		<div class="pfc-extratos">
+			<fieldset>
+				<legend>Últimos lançamentos até hoje</legend>
+				<util:extrato lista="#{lancamentoBean.listaAteHoje}" />
+			</fieldset>
+			<fieldset>
+				<legend>Lançamentos futuros</legend>
+				<util:extrato lista="#{lancamentoBean.listaFuturos}" />
+			</fieldset>
+		</div>
+		<h:link outcome="/restrito/lancamento" value="Consultar todos os lançamentos" />
+	</ui:define>
+</ui:composition>
+</html>

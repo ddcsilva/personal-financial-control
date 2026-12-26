@@ -1,0 +1,122 @@
+/* Elementos comuns ao acesso e a area da conta. */
+body { line-height: 20px; }
+input { font: 14px Tahoma, Verdana, sans-serif; }
+input[type=text], input[type=password] {
+    margin: 5px; padding: 0 10px; width: 200px; height: 34px;
+    background: #fff; color: #343940; border: 1px solid #bfc5cb;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.12); outline: 4px solid #eff4f7;
+}
+input[type=text]:focus, input[type=password]:focus {
+    outline: 3px solid #c8e2ef; border-color: #347497;
+}
+input[type=submit] {
+    box-sizing: content-box; border-radius: 15px; border: 1px solid #a1b7c1;
+    background: linear-gradient(#f7fbfd, #cde5ef); color: #325565;
+    padding: 0 18px; height: 29px; font: bold 12px Tahoma, sans-serif;
+    text-shadow: 0 1px #fff; box-shadow: inset 0 1px white, 0 1px 2px rgba(0,0,0,.15);
+}
+input[type=submit]:active { background: #cde5ef; }
+#outer :focus-visible { outline: 2px solid #246490; outline-offset: 2px; }
+.pfc-topo {
+    height: 139px; box-sizing: border-box; padding: 16px 6px 6px;
+    background: linear-gradient(#d7d7d7, #ececec 50%, #d8d8d8); border-bottom: 1px solid #999;
+    text-align: center; font-family: Arial, sans-serif;
+}
+.pfc-topo h1 {
+    display: flex; align-items: center; justify-content: center; gap: 11px;
+    color: #424b54; font: bold 39px/54px Arial, sans-serif; letter-spacing: -1px;
+    text-shadow: 0 1px white; margin: 0;
+}
+.pfc-topo strong { color: #a31019; }
+.pfc-topo img { filter: drop-shadow(0 1px 1px rgba(0,0,0,.2)); }
+.pfc-topo .pfc-lema {
+    margin: 4px 0 8px; color: #51585e; letter-spacing: 1.9px;
+    font: bold 14px/20px Arial, sans-serif; text-transform: uppercase;
+}
+.pfc-sessao {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    color: #333; font: bold 12px/22px Arial, sans-serif;
+}
+.pfc-topo .pfc-sessao a { color: #234d70; text-decoration: underline; }
+.pfc-demo { border: 1px solid #b07e72; border-radius: 3px; background: #fff6ee; color: #8d201b; padding: 0 8px; }
+.pfc-rodape { background: #a80000; color: #fff; padding: 10px 18px; font: 12px/20px Arial, sans-serif; }
+.pfc-rodape div { max-width: 940px; margin: auto; display: flex; gap: 10px; justify-content: space-between; }
+.pfc-rodape a, .pfc-rodape a:hover { color: white; text-decoration: underline; }
+#outer .pfc-rodape a:focus-visible { outline-color: white; }
+.login {
+    margin: 54px auto 26px; width: 300px; max-width: calc(100% - 72px); text-align: left;
+    border: 1px solid #acb1b6; border-radius: 4px; padding: 0 24px 18px; background: #fff;
+    box-shadow: 0 0 0 7px #eee, 0 6px 16px rgba(0,0,0,.16);
+}
+.login h2 {
+    margin: 0 -24px 18px; padding: 9px; text-align: center;
+    background: linear-gradient(white,#e7e9eb); color: #414c55; border-bottom: 1px solid #cacdd0;
+    font: bold 17px/28px Arial, sans-serif; text-shadow: 0 1px white;
+}
+.login h2 img { vertical-align: middle; margin: 0 4px 3px 0; }
+.login form label { margin: 0 0 5px; font-size: 13px; font-weight: bold; }
+.login form { margin: 0 0 10px; }
+#login input[type=text], #login input[type=password] {
+    box-sizing: border-box; width: 100%; height: 32px; margin: 0 0 14px;
+}
+.pfc-entrar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+.login .pfc-entrar label { margin: 0; font-weight: normal; cursor: pointer; }
+.login .pfc-entrar input[type=checkbox] { margin: 0 3px 2px 0; }
+.login .login-help { text-align: center; border-top: 1px solid #ddd; padding-top: 10px; }
+.login .login-help a { text-decoration: underline; color: #245477; }
+@media (max-height: 640px) { .login { margin-top: 16px; } }
+@media (max-width: 740px) {
+    .pfc-topo h1 { font-size: 28px; gap: 6px; }
+    .pfc-topo .pfc-lema { letter-spacing: 1px; font-size: 11px; }
+    .pfc-rodape div { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 490px) {
+    .pfc-topo h1 { font-size: 21px; line-height: 32px; }
+    .pfc-topo h1 img { width: 32px; height: 32px; }
+    .pfc-topo .pfc-lema { font-size: 10px; letter-spacing: .5px; }
+    .pfc-sessao { flex-wrap: wrap; gap: 3px 6px; font-size: 11px; }
+}
+.pfc-formulario { max-width: 820px; margin: 0 auto; }
+.pfc-formulario fieldset { text-align: left; margin: 0 0 12px; }
+.pfc-formulario legend { font-size: 17px; line-height: 32px; margin: 0 0 8px; }
+.pfc-dados, .pfc-registro { display: flex; flex-wrap: wrap; gap: 9px 14px; justify-content: center; align-items: flex-end; }
+.pfc-dados > div, .pfc-registro > div { text-align: left; }
+.pfc-dados > div { flex: 1 1 174px; min-width: 0; }
+.pfc-dados > div.largo { flex-grow: 2; }
+.pfc-dados > div input, .pfc-registro > div input, .pfc-registro > div select {
+    width: 100%; height: 29px; box-sizing: border-box; margin: 0;
+}
+.pfc-dados label, .pfc-registro label { font-weight: bold; }
+.pfc-formulario small { display: block; margin-top: 7px; color: #4d555c; }
+.pfc-arvore { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: center; }
+.pfc-arvore .ui-tree { text-align: left; }
+.pfc-arvore #edicao { max-width: 380px; }
+.pfc-arvore #edicao label { margin: 0 0 6px; font-weight: bold; }
+.pfc-arvore #edicao input[type=text] { margin: 0 0 12px; }
+.pfc-arvore #edicao select { width: 215px; margin: 0 0 12px; }
+.pfc-registro { padding: 4px 0 9px; }
+.pfc-registro > div { width: 125px; }
+.pfc-registro > div.pfc-descricao { width: 285px; }
+.pfc-registro > div.pfc-categoria { width: 220px; }
+#edicao .pfc-registro button { margin: 0 0 -2px 3px; }
+.pfc-operacoes { display: flex; justify-content: center; gap: 8px; align-items: center; margin: 4px 0; }
+.pfc-operacoes img, .pfc-lista td img { width: 18px; height: 18px; }
+.pfc-operacoes img { margin: 0 4px 2px; }
+.pfc-operacoes a { text-decoration: underline; }
+.pfc-lista td a img { margin: 0 3px; }
+.pfc-lista td a:hover img { transform: scale(1.1); }
+.pfc-lista td { text-align: center; }
+.pfc-lista td.pfc-nome { text-align: left; overflow-wrap: anywhere; }
+.pfc-lista td.pfc-numero, .pfc-numero { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pfc-lista .pfc-entrada { color: #126848; }
+.pfc-lista .pfc-saida { color: #a30d19; }
+.pfc-relatorio { display: flex; justify-content: center; gap: 7px; align-items: center; flex-wrap: wrap; }
+.pfc-relatorio button img { width: 17px; height: 17px; }
+.pfc-movimentos { max-width: 1060px; margin: 4px auto 18px; padding: 0 8px; }
+.pfc-movimentos form { margin: 0 0 10px; }
+.pfc-movimentos legend { line-height: 32px; margin-bottom: 8px; font-size: 17px; }
+.pfc-movimentos small { display: block; margin: 5px 0; color: #555; }
+.pfc-movimentos .pfc-lista td.pfc-nome { max-width: 245px; }
+.pfc-movimentos .pfc-lista td { padding: 5px 7px; }
+.pfc-acesso-demo { margin: 0 auto 12px; padding: 0 8px; color: #555; font-size: 13px; }
+.pfc-celular { margin-top: 3px; }

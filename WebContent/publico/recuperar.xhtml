@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	template="/templates/login.xhtml">
+	<ui:define name="titulo">Recuperar senha - PFC</ui:define>
+	<ui:define name="corpo">
+		<div class="pfc-painel">
+			<h2>Recuperar senha</h2>
+			<h:form id="recuperar">
+			<h:messages styleClass="avisos" />
+			<p>Informe o login e o e-mail que você cadastrou no PFC.</p>
+			<h:panelGrid columns="2" styleClass="pfc-campos">
+				<h:outputLabel for="login" value="Login" />
+				<h:inputText id="login" value="#{perfilBean.login}" maxlength="15" required="true" label="Login" />
+				<h:outputLabel for="email" value="E-mail" />
+				<h:inputText id="email" value="#{perfilBean.email}" maxlength="50" required="true" label="E-mail" validatorMessage="E-mail inválido.">
+					<f:validateRegex pattern="[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+" />
+				</h:inputText>
+			</h:panelGrid>
+			<h:commandButton styleClass="btn" value="Enviar link" action="#{perfilBean.solicitar}" />
+			<h:link outcome="/publico/login" value="Voltar ao login" />
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>

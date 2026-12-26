@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui" lang="pt-BR">
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+	<title><ui:insert name="titulo">PFC - Personal Financial Control</ui:insert></title>
+	<link rel="icon" type="image/svg+xml" href="#{request.contextPath}/resources/imagens/pfc.svg" />
+	<h:outputStylesheet library="css" name="style.css" />
+	<h:outputStylesheet library="css" name="bootstrap.css" />
+	<h:outputStylesheet library="css" name="pfc.css" />
+	<h:outputStylesheet library="css" name="graficos.css" />
+</h:head>
+<h:body>
+	<div id="outer" align="center">
+		<p:layout fullPage="true">
+			<p:layoutUnit position="north" size="150">
+				<ui:include src="/templates/cabecalho.xhtml" />
+			</p:layoutUnit>
+			<p:layoutUnit position="west" size="220">
+				<ui:insert name="menu">
+					<h:form id="navegacao">
+						<h:selectOneMenu id="contaAtiva" title="Conta ativa" style="width:200px" onchange="this.form.submit()"
+							rendered="#{not empty contaBean.lista}" value="#{contextoBean.codigoContaAtiva}">
+							<f:selectItems value="#{contaBean.lista}" var="conta" itemValue="#{conta.codigoConta}" itemLabel="#{conta.descricaoConta}" />
+						</h:selectOneMenu>
+						<p:menu style="width:200px">
+							<p:submenu label="Menu">
+								<p:menuitem value="Administrativo" icon="ui-icon-person" ajax="false" action="/admin/principal"
+									rendered="#{request.isUserInRole('ROLE_ADMINISTRADOR')}" />
+								<p:menuitem value="Principal" icon="ui-icon-home" ajax="false" action="/restrito/principal"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+								<p:menuitem value="Categoria" icon="ui-icon-document" ajax="false" action="/restrito/categoria"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+								<p:menuitem value="Conta" icon="ui-icon-document" ajax="false" action="/restrito/conta"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+								<p:menuitem value="Lançamento" icon="ui-icon-plusthick" ajax="false" action="/restrito/lancamento"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+								<p:menuitem value="Transferência" icon="ui-icon-transferthick-e-w" url="/restrito/transferencia.jsf"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+								<p:menuitem value="Agenda" icon="ui-icon-calendar" url="/restrito/agenda.jsf"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+								<p:menuitem value="Orçamento" icon="ui-icon-calculator" url="/restrito/orcamento.jsf"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+								<p:menuitem value="Gráficos" icon="ui-icon-image" url="/restrito/graficos.jsf"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+								<p:menuitem value="Meu perfil" icon="ui-icon-person" url="/restrito/perfil.jsf"
+									rendered="#{request.isUserInRole('ROLE_USUARIO')}" />
+							</p:submenu>
+						</p:menu>
+					</h:form>
+				</ui:insert>
+			</p:layoutUnit>
+			<p:layoutUnit position="center" size="500">
+				<ui:insert name="corpo" />
+			</p:layoutUnit>
+			<p:layoutUnit position="south" resizable="true" closable="true" collapsible="true">
+				<ui:insert name="centro">
+					<ui:include src="/templates/rodape.xhtml" />
+				</ui:insert>
+			</p:layoutUnit>
+		</p:layout>
+	</div>
+</h:body>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+	<h:form id="relatorio">
+		<h:inputHidden id="conta" value="#{lancamentoBean.contaFormulario}" />
+		<fieldset>
+			<legend>Parâmetros do Relatório</legend>
+			<div class="pfc-relatorio">
+				<label for="relatorio:inicio_input">De</label>
+				<p:calendar id="inicio" pattern="dd/MM/yyyy" converter="dataCalendario" value="#{lancamentoBean.dataInicialRelatorio}"
+					required="true" requiredMessage="Informe a data inicial." converterMessage="Data inicial inválida." />
+				<label for="relatorio:fim_input">Até</label>
+				<p:calendar id="fim" pattern="dd/MM/yyyy" converter="dataCalendario" value="#{lancamentoBean.dataFinalRelatorio}"
+					required="true" requiredMessage="Informe a data final." converterMessage="Data final inválida." />
+				<h:outputLabel for="modelo" value="Relatório" />
+				<h:selectOneMenu id="modelo" value="#{lancamentoBean.modelo}">
+					<f:selectItem itemLabel="Extrato" itemValue="extrato" />
+					<f:selectItem itemLabel="Por categoria" itemValue="categorias" />
+					<f:selectItem itemLabel="Em aberto" itemValue="pendencias" />
+				</h:selectOneMenu>
+				<p:commandButton title="Gerar PDF" value="Imprimir" action="#{lancamentoBean.imprimir(1)}" ajax="false" />
+				<p:commandButton title="Gerar planilha XLS" value="Excel" action="#{lancamentoBean.imprimir(2)}" ajax="false" />
+			</div>
+			<small>O período é independente do filtro da lista. O extrato inclui previsões automáticas. Para ver pendências, escolha Em aberto.</small>
+		</fieldset>
+	</h:form>
+</ui:composition>

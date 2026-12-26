@@ -1,0 +1,9 @@
+# Conservar os arquivos do projeto Java como no acervo do Eclipse.
+src/** -text whitespace=cr-at-eol
+WebContent/** -text whitespace=cr-at-eol
+
+# O Compose lê a lista de dependências no Linux.
+docker/** text eol=lf
+*.sh text eol=lf
+*.png binary
+*.pdf binary
