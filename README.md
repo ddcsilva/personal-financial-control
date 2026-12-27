@@ -25,7 +25,7 @@ I built PFC to see how much I could spend before my next paycheck. Each account 
 Use Git and Docker with the Compose plugin. The first build needs internet access to download images and libraries. From the directory where you want to keep the project, run
 
 ```sh
-git clone https://github.com/ddcsilva/personal-financial-control.git
+git clone https://github.com/ddcsilva/Personal-Financial-Control.git personal-financial-control
 cd personal-financial-control
 docker compose --env-file demo.env up -d --build
 ```

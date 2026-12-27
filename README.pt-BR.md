@@ -25,7 +25,7 @@ A ideia do PFC era abrir a conta corrente e ver quanto ainda dava para gastar at
 Use Git e Docker com o plugin Compose. A primeira montagem precisa de internet para baixar as imagens e as bibliotecas. Na pasta onde quer guardar o projeto, execute
 
 ```sh
-git clone https://github.com/ddcsilva/personal-financial-control.git
+git clone https://github.com/ddcsilva/Personal-Financial-Control.git personal-financial-control
 cd personal-financial-control
 docker compose --env-file demo.env up -d --build
 ```
